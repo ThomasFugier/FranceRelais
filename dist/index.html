@@ -74,55 +74,77 @@
       </div>
     </section>
     <section class="stories" aria-labelledby="stories-title" aria-roledescription="carrousel" data-stories>
-      <div class="wrap section stories-grid">
-        <div class="stories-intro">
-          <p class="eyebrow section-label">Témoignages fictifs</p>
-          <h2 id="stories-title">Ils ont retrouvé <span>du travail.</span></h2>
-          <p>On leur a demandé comment ça se passait, juste avant la fin de leur période d’essai.</p>
-        </div>
-        <div class="story-deck">
-          <div class="story-stage" data-story-stage>
-            <article class="story-card" data-story>
-              <p class="story-person">Caroline, 35 ans</p>
-              <p class="story-before">Avant · Responsable marketing</p>
-              <h3>Menuisière</h3>
-              <blockquote>« J’ai redécouvert ma passion pour le bois. Mon mari adore. Dès qu’il suggère une “petite retouche”, je lui tends la ponceuse. Depuis, il trouve tout très bien du premier coup. »</blockquote>
-            </article>
-            <article class="story-card" data-story hidden>
-              <p class="story-person">Malik, 42 ans</p>
-              <p class="story-before">Avant · Développeur backend</p>
-              <h3>Réparateur de flippers</h3>
-              <blockquote>« Au début j’ai proposé un abonnement pour débloquer la deuxième bille. Le patron m’a dit de réparer le flipper et d’arrêter de parler. C’est la meilleure décision produit à laquelle j’ai participé. »</blockquote>
-            </article>
-            <article class="story-card" data-story hidden>
-              <p class="story-person">Julie, 37 ans</p>
-              <p class="story-before">Avant · Lead Marketing Creative Strategist</p>
-              <h3>Inspectrice d’hygiène</h3>
-              <blockquote>« Le patron du restaurant m’a demandé d’être souple au sujet des cafards. Je leur ai laissé cinq minutes pour présenter leur plan d’action. Franchement, ils étaient mieux préparés que mon ancien comité de direction. »</blockquote>
-            </article>
-            <article class="story-card" data-story hidden>
-              <p class="story-person">Romain, 39 ans</p>
-              <p class="story-before">Avant · Chef de projet IA</p>
-              <h3>Éleveur d’escargots</h3>
-              <blockquote>« Ils ont refusé de doubler leur cadence malgré une présentation de 62 slides. J’ai viré le consultant. Les escargots ont gardé leur emploi. Ça a fait bizarre à tout le monde. »</blockquote>
-            </article>
-            <article class="story-card" data-story hidden>
-              <p class="story-person">Samira, 28 ans</p>
-              <p class="story-before">Avant · UX researcher</p>
-              <h3>Gogo danseuse</h3>
-              <blockquote>« Mon patron disait que danser au bureau nuisait à ma crédibilité. Maintenant des gens me paient pour ça. Lui a lancé un podcast sur l’avenir du travail. Sa mère et moi on est abonnées. »</blockquote>
-            </article>
-          </div>
-          <div class="story-controls" data-story-controls hidden>
-            <span class="story-count" data-story-count>1 / 5</span>
-            <div class="story-buttons">
-              <button type="button" data-story-action="prev" aria-label="Témoignage précédent">Précédent</button>
-              <button type="button" data-story-action="next" aria-label="Témoignage suivant">Suivant</button>
-              <button type="button" data-story-action="rotation" aria-label="Pause du défilement">Pause</button>
+      <div class="wrap section">
+        <p class="eyebrow section-label">Témoignages fictifs</p>
+        <h2 class="stories-title" id="stories-title">Ils ont retrouvé du travail.</h2>
+        <div class="story-stage" data-story-stage>
+          <article class="story-slide" data-story>
+            <div class="story-transition">
+              <p class="story-before">Responsable marketing</p>
+              <p class="story-verb">devient</p>
+              <h3 class="story-after">Menuisière</h3>
             </div>
-          </div>
-          <p class="screen-reader-only" role="status" data-story-status></p>
+            <div class="story-card">
+              <p class="story-person">Caroline, 35 ans</p>
+              <blockquote>« J’ai redécouvert ma passion pour le bois. Mon mari adore. Dès qu’il suggère une “petite retouche”, je lui tends la ponceuse. Depuis, il trouve tout très bien du premier coup. »</blockquote>
+            </div>
+          </article>
+          <article class="story-slide" data-story hidden>
+            <div class="story-transition">
+              <p class="story-before">Développeur backend</p>
+              <p class="story-verb">devient</p>
+              <h3 class="story-after">Réparateur de flippers</h3>
+            </div>
+            <div class="story-card">
+              <p class="story-person">Malik, 42 ans</p>
+              <blockquote>« Au début j’ai proposé un abonnement pour débloquer la deuxième bille. Le patron m’a dit de réparer le flipper et d’arrêter de parler. C’est la meilleure décision produit à laquelle j’ai participé. »</blockquote>
+            </div>
+          </article>
+          <article class="story-slide" data-story hidden>
+            <div class="story-transition">
+              <p class="story-before">Lead Marketing Creative Strategist</p>
+              <p class="story-verb">devient</p>
+              <h3 class="story-after">Inspectrice d’hygiène</h3>
+            </div>
+            <div class="story-card">
+              <p class="story-person">Julie, 37 ans</p>
+              <blockquote>« Le patron du restaurant m’a demandé d’être souple au sujet des cafards. Je leur ai laissé cinq minutes pour présenter leur plan d’action. Franchement, ils étaient mieux préparés que mon ancien comité de direction. »</blockquote>
+            </div>
+          </article>
+          <article class="story-slide" data-story hidden>
+            <div class="story-transition">
+              <p class="story-before">Chef de projet IA</p>
+              <p class="story-verb">devient</p>
+              <h3 class="story-after">Éleveur d’escargots</h3>
+            </div>
+            <div class="story-card">
+              <p class="story-person">Romain, 39 ans</p>
+              <blockquote>« Ils ont refusé de doubler leur cadence malgré une présentation de 62 slides. J’ai viré le consultant. Les escargots ont gardé leur emploi. Ça a fait bizarre à tout le monde. »</blockquote>
+            </div>
+          </article>
+          <article class="story-slide" data-story hidden>
+            <div class="story-transition">
+              <p class="story-before">UX researcher</p>
+              <p class="story-verb">devient</p>
+              <h3 class="story-after">Gogo danseuse</h3>
+            </div>
+            <div class="story-card">
+              <p class="story-person">Samira, 28 ans</p>
+              <blockquote>« Mon patron disait que danser au bureau nuisait à ma crédibilité. Maintenant des gens me paient pour ça. Lui a lancé un podcast sur l’avenir du travail. Sa mère et moi on est abonnées. »</blockquote>
+            </div>
+          </article>
         </div>
+        <div class="story-controls" data-story-controls hidden>
+          <div class="story-dots" role="group" aria-label="Choisir un témoignage">
+            <button type="button" data-story-index="0" aria-label="Témoignage de Caroline" aria-current="true"></button>
+            <button type="button" data-story-index="1" aria-label="Témoignage de Malik"></button>
+            <button type="button" data-story-index="2" aria-label="Témoignage de Julie"></button>
+            <button type="button" data-story-index="3" aria-label="Témoignage de Romain"></button>
+            <button type="button" data-story-index="4" aria-label="Témoignage de Samira"></button>
+          </div>
+          <button type="button" class="story-rotation" data-story-rotation aria-label="Pause du défilement"></button>
+        </div>
+        <p class="screen-reader-only" role="status" data-story-status></p>
       </div>
     </section>
     <section class="postscript" aria-labelledby="postscript-title">

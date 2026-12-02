@@ -2,8 +2,8 @@ const carousel = document.querySelector("[data-stories]");
 const stage = carousel.querySelector("[data-story-stage]");
 const cards = [...carousel.querySelectorAll("[data-story]")];
 const controls = carousel.querySelector("[data-story-controls]");
-const counter = controls.querySelector("[data-story-count]");
-const rotation = controls.querySelector('[data-story-action="rotation"]');
+const dots = [...controls.querySelectorAll("[data-story-index]")];
+const rotation = controls.querySelector("[data-story-rotation]");
 const announcement = carousel.querySelector("[data-story-status]");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -16,40 +16,45 @@ let timer;
 function scheduleRotation() {
   clearTimeout(timer);
   if (playing && inView && !hovering && !document.hidden) {
-    timer = setTimeout(() => showStory(1), 12000);
+    timer = setTimeout(() => showStory((active + 1) % cards.length), 12000);
   }
 }
 
 function setPlaying(value) {
   playing = value;
-  rotation.textContent = playing ? "Pause" : "Lecture";
-  rotation.setAttribute("aria-label", playing ? "Pause du défilement" : "Lecture automatique");
+  const label = playing ? "Pause du défilement" : "Lecture automatique";
+  rotation.dataset.playing = String(playing);
+  rotation.setAttribute("aria-label", label);
+  rotation.title = label;
   scheduleRotation();
 }
 
-function showStory(offset, manual = false) {
+function showStory(index, manual = false) {
+  if (index === active) return;
   cards[active].hidden = true;
-  active = (active + offset + cards.length) % cards.length;
+  dots[active].removeAttribute("aria-current");
+  active = index;
   const card = cards[active];
   card.hidden = false;
-  counter.textContent = `${active + 1} / ${cards.length}`;
+  dots[active].setAttribute("aria-current", "true");
   if (manual) {
     const person = card.querySelector(".story-person").textContent;
-    const job = card.querySelector("h3").textContent;
-    announcement.textContent = `Témoignage ${active + 1} sur ${cards.length}. ${person}. ${job}.`;
+    const before = card.querySelector(".story-before").textContent;
+    const after = card.querySelector(".story-after").textContent;
+    announcement.textContent = `${person}. ${before} devient ${after}.`;
   }
   scheduleRotation();
 }
 
 controls.addEventListener("click", event => {
-  const button = event.target.closest("[data-story-action]");
+  const button = event.target.closest("button");
   if (!button) return;
   if (button === rotation) {
     setPlaying(!playing);
     return;
   }
   setPlaying(false);
-  showStory(button.dataset.storyAction === "next" ? 1 : -1, true);
+  showStory(Number(button.dataset.storyIndex), true);
 });
 
 carousel.addEventListener("focusin", event => {
