@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="careers.js" defer></script>
   <script src="quiz.js" defer></script>
+  <script src="motion.js" defer></script>
   <script src="stories.js" defer></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow hero-label"><span></span> Service public imaginaire</p>
-          <h1>L’IA a pris<br>votre chaise<span>.</span></h1>
+          <h1><span class="hero-line">L’IA a pris</span><br><span class="hero-line">votre chaise<span class="hero-period">.</span></span></h1>
           <p class="hero-subtitle">On vous trouve un métier.</p>
           <p class="hero-copy">On vous avait promis que l’IA vous ferait gagner du temps. Curieusement, c’est votre poste qui a été « libéré ». Dev, Lead Marketing Creative Strategist ou virtuose d’Excel, découvrez à quel métier tout ça vous préparait.</p>
           <div class="hero-actions"><a class="button button-red" href="#bilan">Découvrir ma vocation</a><span>2 min · 54 reconversions</span></div>
@@ -55,8 +56,8 @@
     <section id="exemples" class="examples">
       <div class="wrap section">
         <p class="eyebrow section-label">Exemples de reconversion</p>
-        <h2>Votre CV avait des indices.</h2>
-        <div class="example-grid">
+        <h2 data-reveal>Votre CV avait des indices.</h2>
+        <div class="example-grid" data-reveal>
           <article><p class="former">Lead Marketing Creative Strategist</p><h3>Contrôleur fiscal</h3><p>« Justifie-moi ce choix » est déjà votre phrase préférée.</p></article>
           <article><p class="former">Développeur backend</p><h3>Plombier</h3><p>Les fuites, les tuyaux et les interventions d’urgence. Vous connaissez les trois.</p></article>
           <article><p class="former">Designer produit</p><h3>Boulanger</h3><p>Votre pâte a besoin de temps pour lever. Elle ne demande jamais un dernier petit retour.</p></article>
@@ -66,7 +67,7 @@
     <section class="stories" aria-labelledby="stories-title" aria-roledescription="carrousel" data-stories>
       <div class="wrap section">
         <p class="eyebrow section-label">Témoignages fictifs</p>
-        <h2 class="stories-title" id="stories-title">Ils ont retrouvé du travail.</h2>
+        <h2 class="stories-title" id="stories-title" data-reveal data-letter-reveal>Ils ont retrouvé du travail.</h2>
         <div class="story-stage" data-story-stage>
           <article class="story-slide" data-story>
             <div class="story-transition">
@@ -140,7 +141,7 @@
     <section id="bilan" class="quiz-section" aria-labelledby="quiz-title">
       <div class="wrap section">
         <p class="eyebrow">Bilan de compétences présumées</p>
-        <h2 id="quiz-title">Trouvez votre <span>plan B</span></h2>
+        <h2 id="quiz-title" data-reveal>Trouvez votre <span>plan B</span></h2>
         <div class="quiz" id="quiz" role="group" aria-label="Questionnaire d’orientation">
           <div class="quiz-meta">
             <span id="step-label">Question 1 sur 8</span>
@@ -154,7 +155,7 @@
     <section class="postscript" aria-labelledby="postscript-title">
       <div class="wrap section postscript-grid">
         <p class="eyebrow section-label">Le travail après l’IA</p>
-        <div>
+        <div data-reveal>
           <h2 id="postscript-title">À qui revient le temps gagné ?</h2>
           <p>Si une équipe peut produire autant en quatre jours qu’en cinq, elle pourrait travailler un jour de moins. On pourrait aussi relever ses objectifs de 25 %. Qui décide de ce que devient ce temps gagné ?</p>
           <p>France Relais imagine la réponse la plus commode pour l’employeur. À chacun de se reconvertir, histoire de ne jamais avoir à revoir les règles.</p>

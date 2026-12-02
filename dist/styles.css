@@ -24,7 +24,8 @@ nav{display:flex;align-items:center;gap:28px;font-size:.92rem;font-weight:700}
 h1,h2,h3,p{overflow-wrap:break-word}
 h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.055em;font-weight:900}
 h1{font-size:clamp(3.4rem,7.15vw,6.65rem)}
-h1 span{color:var(--red)}
+.hero-line{display:inline-block;max-width:100%}
+.hero-period{color:var(--red)}
 .hero-subtitle{margin:18px 0 0;font-weight:800;font-size:clamp(1.35rem,3vw,2.1rem);letter-spacing:-.035em}
 .hero-copy{max-width:48ch;color:#ebebff;margin:11px 0 25px;font-size:1.04rem}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
@@ -68,7 +69,6 @@ h2{font-size:clamp(2.35rem,5.4vw,4.35rem)}
 .quiz progress::-webkit-progress-value{background:var(--red-dark);border-radius:999px}
 .quiz progress::-moz-progress-bar{background:var(--red-dark);border-radius:999px}
 .quiz h3{margin:0 auto 21px;max-width:31ch;font-size:clamp(1.5rem,4vw,2.45rem);line-height:1.09;letter-spacing:-.04em;text-align:center;text-wrap:balance}
-.quiz-question,.quiz-result{animation:quiz-in 220ms ease-out}
 .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .options:has(> .option:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 .option{--option-tint:#edf0ff;--option-key:#d8dffe;display:flex;align-items:center;gap:11px;width:100%;min-height:66px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-align:left;background:var(--option-tint);color:var(--ink);font-weight:600;line-height:1.38;cursor:pointer;transition:box-shadow 150ms ease,transform 150ms ease}
@@ -76,6 +76,7 @@ h2{font-size:clamp(2.35rem,5.4vw,4.35rem)}
 .option:nth-child(3n+3){--option-tint:#e7f6f7;--option-key:#c5e8eb}
 .option:hover,.option[data-chosen="true"]{border-color:var(--blue);box-shadow:2px 3px 0 var(--blue);transform:translateY(-2px)}
 .option span{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:6px;background:var(--option-key);color:var(--blue);font:800 .86rem var(--mono)}
+.option[data-chosen="true"] span{background:var(--blue);color:var(--white)}
 .quiz-tools,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 17px;margin-top:15px}
 .controls{justify-content:center}
 .keyboard-hint{margin:0 0 0 auto;color:#454b74;font:.8rem var(--mono)}
@@ -87,7 +88,6 @@ h2{font-size:clamp(2.35rem,5.4vw,4.35rem)}
 .result-note{margin:16px auto 0;max-width:65ch;background:#edf0ff;border-radius:8px;padding:10px 13px}
 .share-status{font-size:.9rem;color:var(--blue);margin:8px 0 0}
 .share-status:empty{display:none}
-@keyframes quiz-in{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .examples{background:#e8eaff;border-block:1px solid #c8cdef}
 .example-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:25px;gap:14px}
 .example-grid article{min-width:0;background:var(--white);border:1px solid #a9afe1;padding:20px}
@@ -104,9 +104,7 @@ h2{font-size:clamp(2.35rem,5.4vw,4.35rem)}
 .story-before{color:var(--blue);margin:0}
 .story-verb{color:var(--blue);font:800 .87rem var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:12px 0}
 .story-after{display:inline-block;max-width:100%;padding:.08em .18em .15em;background:var(--red);color:var(--ink);border:2px solid currentColor;box-shadow:4px 5px 0 var(--ink);transform:rotate(-3deg)}
-.story-slide:not([hidden]) .story-after{animation:story-stamp 460ms cubic-bezier(.22,.7,.25,1) both}
 .story-card{min-width:0;padding:clamp(17px,3.8vw,33px);background:var(--white);border:2px solid var(--blue);border-top:6px solid var(--blue);box-shadow:5px 5px 0 var(--red)}
-.story-slide:not([hidden]) .story-card{animation:story-in 270ms ease-out}
 .story-person{color:var(--blue);font:800 .9rem var(--mono);margin:0}
 .story-card blockquote{margin:14px 0 0;padding-left:14px;border-left:3px solid var(--red);font-size:clamp(1rem,2vw,1.18rem);line-height:1.47}
 .story-controls,.story-dots{display:flex;align-items:center}
@@ -119,8 +117,7 @@ h2{font-size:clamp(2.35rem,5.4vw,4.35rem)}
 .story-rotation::before{content:"";width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 .story-rotation[data-playing="true"]::before{background:linear-gradient(90deg,currentColor 0 35%,transparent 35% 65%,currentColor 65%);clip-path:none}
 .screen-reader-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-@keyframes story-stamp{0%{opacity:0;transform:translateY(.32em) rotate(4deg) scale(.93)}65%{opacity:1;transform:translateY(-.05em) rotate(-5deg) scale(1.02)}100%{opacity:1;transform:rotate(-3deg)}}
-@keyframes story-in{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.motion-word,.motion-letter{display:inline-block}
 .postscript-grid{display:grid;grid-template-columns:1fr 2fr;gap:16px 32px}
 .postscript h2{max-width:13ch}
 .postscript p:not(.eyebrow){max-width:63ch}
@@ -132,4 +129,35 @@ h2{font-size:clamp(2.35rem,5.4vw,4.35rem)}
 @media(max-width:720px){.story-slide{grid-template-columns:1fr;grid-template-rows:1fr auto;align-items:end;gap:20px;padding-right:6px}}
 @media(max-width:620px){.options,.options:has(> .option:nth-child(3):last-child){grid-template-columns:1fr}.option{min-height:56px}}
 @media(hover:none){.keyboard-hint,.quiz-tools:not(:has(button)){display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.story-slide:not([hidden]) .story-after,.story-slide:not([hidden]) .story-card,.quiz-question,.quiz-result{animation:none}.story-dots button::before,.option{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+  .brand-mark::after,.button-red,.nav-cta{transition:translate 160ms ease,box-shadow 160ms ease,background-color 160ms ease}
+  .brand:hover .brand-mark::after{translate:2px -1px}
+  .nav-cta:hover{translate:0 -1px}
+  .button-red:hover{translate:0 -2px;box-shadow:4px 6px 0 var(--ink)}
+  .button-red:active{translate:2px 2px;box-shadow:2px 2px 0 var(--ink)}
+  .hero-line,.hero-subtitle,.hero-copy,.hero-actions,.hero-art{animation:arrive 420ms cubic-bezier(.22,.7,.25,1) both}
+  .hero-line:nth-of-type(2){animation-delay:65ms}
+  .hero-subtitle{animation-delay:130ms}
+  .hero-copy{animation-delay:175ms}
+  .hero-actions,.hero-art{animation-delay:220ms}
+  .stamp{animation:hero-stamp 340ms cubic-bezier(.25,.85,.35,1) 420ms both}
+  [data-reveal].is-revealed:not([data-letter-reveal],.example-grid),.example-grid.is-revealed article{animation:arrive 360ms ease-out both}
+  .example-grid article:nth-child(2){animation-delay:65ms}
+  .example-grid article:nth-child(3){animation-delay:130ms}
+  .is-revealed[data-letter-reveal] .motion-letter,.story-motion .motion-letter{animation:letter-in 320ms cubic-bezier(.2,.8,.25,1) var(--letter-delay) both}
+  .story-motion .story-after .motion-letter{animation-delay:calc(120ms + var(--letter-delay))}
+  .story-motion .story-after{animation:story-stamp 440ms cubic-bezier(.22,.7,.25,1) both}
+  .story-motion .story-card{animation:arrive 360ms ease-out 90ms both}
+  .quiz-question h3,.quiz-question .option,.quiz-result{animation:arrive 240ms ease-out both}
+  .quiz-question .option:nth-child(2){animation-delay:30ms}
+  .quiz-question .option:nth-child(3){animation-delay:60ms}
+  .quiz-question .option:nth-child(4){animation-delay:90ms}
+  .quiz-question .option:nth-child(5){animation-delay:120ms}
+  .quiz-question .option:nth-child(6){animation-delay:150ms}
+  .quiz progress::-webkit-progress-value{transition:width 240ms ease-out}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.story-dots button::before,.option{transition:none}}
+@keyframes arrive{from{opacity:.35;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes letter-in{from{opacity:0;translate:0 .32em;rotate:7deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes story-stamp{0%{transform:translateY(.3em) rotate(4deg) scale(.94)}65%{transform:translateY(-.04em) rotate(-5deg) scale(1.01)}100%{transform:rotate(-3deg)}}
+@keyframes hero-stamp{from{opacity:0;transform:translateX(-50%) rotate(-18deg) scale(1.28)}to{opacity:1;transform:translateX(-50%) rotate(-12deg) scale(1)}}

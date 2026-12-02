@@ -6,6 +6,10 @@ const dots = [...controls.querySelectorAll("[data-story-index]")];
 const rotation = controls.querySelector("[data-story-rotation]");
 const announcement = carousel.querySelector("[data-story-status]");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const storyJobs = cards.map(card => ({
+  before: splitMotionLetters(card.querySelector(".story-before")),
+  after: splitMotionLetters(card.querySelector(".story-after"))
+}));
 
 let active = 0;
 let playing = !reducedMotion.matches;
@@ -32,15 +36,16 @@ function setPlaying(value) {
 function showStory(index, manual = false) {
   if (index === active) return;
   cards[active].hidden = true;
+  cards[active].classList.remove("story-motion");
   dots[active].removeAttribute("aria-current");
   active = index;
   const card = cards[active];
   card.hidden = false;
+  card.classList.toggle("story-motion", inView);
   dots[active].setAttribute("aria-current", "true");
   if (manual) {
     const person = card.querySelector(".story-person").textContent;
-    const before = card.querySelector(".story-before").textContent;
-    const after = card.querySelector(".story-after").textContent;
+    const { before, after } = storyJobs[active];
     announcement.textContent = `${person}. ${before} devient ${after}.`;
   }
   scheduleRotation();
@@ -75,6 +80,7 @@ reducedMotion.addEventListener("change", event => {
 });
 new IntersectionObserver(([entry]) => {
   inView = entry.intersectionRatio >= 0.35;
+  if (inView) cards[active].classList.add("story-motion");
   scheduleRotation();
 }, { threshold: 0.35 }).observe(stage);
 
