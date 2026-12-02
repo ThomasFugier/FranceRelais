@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="careers.js" defer></script>
   <script src="quiz.js" defer></script>
+  <script src="stories.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -65,6 +66,58 @@
           <article><p class="former">Lead Marketing Creative Strategist</p><h3>Contrôleur fiscal</h3><p>« Justifie-moi ce choix » est déjà votre phrase préférée.</p></article>
           <article><p class="former">Développeur backend</p><h3>Plombier</h3><p>Les fuites, les tuyaux et les interventions d’urgence. Vous connaissez les trois.</p></article>
           <article><p class="former">Designer produit</p><h3>Boulanger</h3><p>Votre pâte a besoin de temps pour lever. Elle ne demande jamais un dernier petit retour.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="stories" aria-labelledby="stories-title" aria-roledescription="carrousel" data-stories>
+      <div class="wrap section stories-grid">
+        <div class="stories-intro">
+          <p class="eyebrow section-label">Témoignages fictifs</p>
+          <h2 id="stories-title">Ils ont retrouvé <span>du travail.</span></h2>
+          <p>On leur a demandé comment ça se passait, juste avant la fin de leur période d’essai.</p>
+        </div>
+        <div class="story-deck">
+          <div class="story-stage" data-story-stage>
+            <article class="story-card" data-story>
+              <p class="story-person">Caroline, 35 ans</p>
+              <p class="story-before">Avant · Responsable marketing</p>
+              <h3>Menuisière</h3>
+              <blockquote>« J’ai redécouvert ma passion pour le bois. Mon mari adore. Dès qu’il suggère une “petite retouche”, je lui tends la ponceuse. Depuis, il trouve tout très bien du premier coup. »</blockquote>
+            </article>
+            <article class="story-card" data-story hidden>
+              <p class="story-person">Malik, 42 ans</p>
+              <p class="story-before">Avant · Développeur backend</p>
+              <h3>Réparateur de flippers</h3>
+              <blockquote>« Au début j’ai proposé un abonnement pour débloquer la deuxième bille. Le patron m’a dit de réparer le flipper et d’arrêter de parler. C’est la meilleure décision produit à laquelle j’ai participé. »</blockquote>
+            </article>
+            <article class="story-card" data-story hidden>
+              <p class="story-person">Julie, 37 ans</p>
+              <p class="story-before">Avant · Lead Marketing Creative Strategist</p>
+              <h3>Inspectrice d’hygiène</h3>
+              <blockquote>« Le patron du restaurant m’a demandé d’être souple au sujet des cafards. Je leur ai laissé cinq minutes pour présenter leur plan d’action. Franchement, ils étaient mieux préparés que mon ancien comité de direction. »</blockquote>
+            </article>
+            <article class="story-card" data-story hidden>
+              <p class="story-person">Romain, 39 ans</p>
+              <p class="story-before">Avant · Chef de projet IA</p>
+              <h3>Éleveur d’escargots</h3>
+              <blockquote>« Ils ont refusé de doubler leur cadence malgré une présentation de 62 slides. J’ai viré le consultant. Les escargots ont gardé leur emploi. Ça a fait bizarre à tout le monde. »</blockquote>
+            </article>
+            <article class="story-card" data-story hidden>
+              <p class="story-person">Samira, 28 ans</p>
+              <p class="story-before">Avant · UX researcher</p>
+              <h3>Gogo danseuse</h3>
+              <blockquote>« Mon patron disait que danser au bureau nuisait à ma crédibilité. Maintenant des gens me paient pour ça. Lui a lancé un podcast sur l’avenir du travail. Sa mère et moi on est abonnées. »</blockquote>
+            </article>
+          </div>
+          <div class="story-controls" data-story-controls hidden>
+            <span class="story-count" data-story-count>1 / 5</span>
+            <div class="story-buttons">
+              <button type="button" data-story-action="prev" aria-label="Témoignage précédent">Précédent</button>
+              <button type="button" data-story-action="next" aria-label="Témoignage suivant">Suivant</button>
+              <button type="button" data-story-action="rotation" aria-label="Pause du défilement">Pause</button>
+            </div>
+          </div>
+          <p class="screen-reader-only" role="status" data-story-status></p>
         </div>
       </div>
     </section>
