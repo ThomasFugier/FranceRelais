@@ -50,7 +50,7 @@ const questions = [
     title: "Que voudriez-vous retrouver dans votre prochain métier ?",
     options: [
       ["pipes", "Pouvoir dire « c’est réparé » et montrer que ça marche."],
-      ["tax", "Le droit de dire « dossier incomplet » sans faire une slide."],
+      ["tax", "Le droit de dire « il manque un justificatif » sans faire une slide."],
       ["bread", "Un produit fini qui disparaît parce que quelqu’un l’a mangé."],
       ["plants", "Une chose vivante dont la croissance ne dépend pas d’un pitch."],
       ["rail", "Des horaires qui ont un sens pour les gens qui en dépendent."],
@@ -102,18 +102,18 @@ function getVerdict(selected) {
 
 function render(focusHeading = false) {
   const finished = step === questionCount;
-  stepLabel.textContent = finished ? "Dossier traité" : `Question ${step + 1} sur ${questionCount}`;
+  stepLabel.textContent = finished ? "Test terminé" : `Question ${step + 1} sur ${questionCount}`;
   progress.value = finished ? questionCount : step + 1;
   if (finished) {
     const career = getVerdict(answers);
     content.innerHTML = `
-      <p class="result-label">Affectation provisoire</p>
+      <p class="result-label">Votre nouveau métier</p>
       <h3 class="verdict" tabindex="-1">${career.name}</h3>
       <p class="verdict-copy">${career.transfer}</p>
       <p class="result-note">${career.note}</p>
       <div class="controls">
         <button class="button button-red" type="button" data-action="share">Partager mon verdict</button>
-        <button class="text-button" type="button" data-action="restart">Refaire le bilan</button>
+        <button class="text-button" type="button" data-action="restart">Refaire le test</button>
       </div>
       <p id="share-status" class="share-status" role="status"></p>`;
   } else {

@@ -8,7 +8,7 @@ const careerRoutes = {
         jobs: [
           ["Faire justifier chaque ligne d’un document.", "Contrôleur fiscal", "Vous obteniez déjà trois pièces justificatives pour valider un titre en gras. L’administration appelle ça un contrôle sur pièces."],
           ["Vérifier si un objet est bien ce que son vendeur prétend.", "Expert en antiquités", "Vous reconnaissiez un template sous trois couches de branding. À vous de repérer une commode Louis XV sous deux couches de cire et une belle histoire."],
-          ["Expliquer à quelqu’un pourquoi son dossier mérite un recours.", "Médiateur administratif", "Vous passiez déjà vos journées à traduire les décisions du siège. Vous pouvez enfin aider la personne à qui on a dit non."]
+          ["Aider quelqu’un à contester un refus.", "Médiateur administratif", "Vous passiez déjà vos journées à traduire les décisions du siège. Vous pouvez enfin aider la personne à qui on a dit non."]
         ]
       },
       {
