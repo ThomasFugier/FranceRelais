@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="L’IA a pris votre chaise. France Relais vous trouve un métier. Six questions, une reconversion parfaitement contestable.">
+  <meta name="theme-color" content="#1728ad">
+  <title>France Relais — Votre avenir hors écran</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231728ad'/%3E%3Cpath d='M16 17h32v7H24v7h17v7H24v10h-8z' fill='%23fff8e9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" aria-label="France Relais, accueil"><span class="brand-mark" aria-hidden="true">F<span>R</span></span><span>France<br>Relais</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#exemples">Les reconversions</a>
+        <a class="nav-cta" href="#bilan">Faire le bilan</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow hero-label"><span></span> Service public imaginaire</p>
+          <h1>L’IA a pris<br>votre chaise<span>.</span></h1>
+          <p class="hero-subtitle">On vous trouve un métier.</p>
+          <p class="hero-copy">On vous avait promis que l’IA vous ferait gagner du temps. Curieusement, c’est votre poste qui a été « libéré ». Dev, lead créa ou virtuose d’Excel, découvrez à quel métier tout ça vous préparait.</p>
+          <div class="hero-actions"><a class="button button-orange" href="#bilan">Découvrir ma vocation</a><span>2 min · Sans justificatif</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="folder-tab">DOSSIER DE RECONVERSION</div>
+          <div class="folder">
+            <div class="folder-head"><span>FR / ORIENTATION</span><span>FORMULAIRE 404-B</span></div>
+            <div class="file">
+              <i class="file-fold"></i>
+              <div class="screen"><div class="screen-top"><span></span><span></span><span></span></div><div class="screen-body"><b>&gt;_</b><span></span><span></span></div></div>
+              <div class="stamp">À RÉAFFECTER</div>
+              <div class="file-lines"></div>
+            </div>
+            <div class="folder-foot"><span>Motif<br><b>VOTRE POSTE A ÉTÉ SIMPLIFIÉ.</b></span><span class="barcode"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="notice"><div class="wrap"><strong>AVIS AUX USAGERS</strong><span>Tout appel de décision sera traité par l’IA qui vous a remplacé.</span></div></div>
+    <section id="bilan" class="section wrap">
+      <p class="eyebrow section-label">Bilan de compétences présumées</p>
+      <h2>Ouvrez votre dossier.</h2>
+      <div class="quiz" id="quiz" aria-label="Questionnaire d’orientation">
+        <div class="quiz-meta"><span id="step-label">Question 1 sur 6</span><span>FR–404 / B</span></div>
+        <progress id="progress" max="6" value="1" aria-label="Progression du questionnaire"></progress>
+        <div id="quiz-content"></div>
+        <noscript>Activez JavaScript pour ouvrir le questionnaire.</noscript>
+      </div>
+    </section>
+    <section id="exemples" class="examples">
+      <div class="wrap section">
+        <p class="eyebrow section-label">Extraits de dossiers</p>
+        <h2>Votre CV avait des indices.</h2>
+        <div class="example-grid">
+          <article><p class="former">Lead créa</p><h3>Contrôleur fiscal</h3><p>« Justifie-moi ce choix » est déjà votre phrase préférée.</p></article>
+          <article><p class="former">Développeur backend</p><h3>Plombier</h3><p>Les fuites, les tuyaux et les interventions d’urgence. Vous connaissez les trois.</p></article>
+          <article><p class="former">Designer produit</p><h3>Boulanger</h3><p>Votre pâte a besoin de temps pour lever. Elle ne demande jamais un dernier petit retour.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="postscript" aria-labelledby="postscript-title">
+      <div class="wrap section postscript-grid">
+        <p class="eyebrow section-label">Note de bas de dossier</p>
+        <div>
+          <h2 id="postscript-title">À qui revient le temps gagné ?</h2>
+          <p>Si une équipe peut produire autant en quatre jours qu’en cinq, elle pourrait travailler un jour de moins. On pourrait aussi relever ses objectifs de 25 %. Qui décide de ce que devient ce temps gagné ?</p>
+          <p>France Relais imagine la réponse la plus commode pour l’employeur. Chacun remplit son dossier de reconversion, et personne n’a besoin de revoir les règles.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><strong>France Relais</strong><span>Parodie indépendante · Vos réponses restent dans cet onglet.</span><a href="#bilan">Faire le bilan</a></div></footer>
+</body>
+</html>
