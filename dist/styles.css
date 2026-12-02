@@ -1,4 +1,4 @@
-:root{color-scheme:light;--paper:#f5f6fb;--white:#fff;--ink:#171834;--blue:#000091;--red:#e1000f;--red-dark:#bf000d;--line:#c9cbd9;--mono:ui-monospace,"Cascadia Mono",monospace;--sans:Arial,Helvetica,sans-serif}
+:root{color-scheme:light;--paper:#f5f6fb;--white:#fff;--ink:#171834;--blue:#000091;--red:#e5767f;--red-hover:#ef929a;--red-dark:#9e3540;--line:#c9cbd9;--mono:ui-monospace,"Cascadia Mono",monospace;--sans:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 var(--sans)}
@@ -28,8 +28,8 @@ h1 span{color:var(--red)}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .hero-actions span{font: .81rem var(--mono);color:#e0e1fc}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 17px;border:2px solid transparent;font-weight:800;cursor:pointer}
-.button-red{background:var(--red);color:var(--white);box-shadow:4px 4px 0 var(--ink)}
-.button-red:hover{background:var(--red-dark)}
+.button-red{background:var(--red);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.button-red:hover{background:var(--red-hover)}
 .hero-art{max-width:412px;width:100%;margin-inline:auto;transform:rotate(5deg)}
 .folder-tab{width:max-content;max-width:100%;padding:10px 16px 8px;background:#d9dcff;color:var(--blue);border-radius:8px 12px 0 0;font:800 .78rem var(--mono);letter-spacing:.035em}
 .folder{padding:17px 19px;background:#d9dcff;border:2px solid #b6bdf8;border-radius:0 8px 8px 8px;color:var(--blue);box-shadow:13px 15px 0 #000068}
@@ -48,7 +48,7 @@ h1 span{color:var(--red)}
 .file-lines{position:absolute;bottom:15px;left:15%;width:70%;height:13px;background:repeating-linear-gradient(#d5d9ec 0 1px,transparent 1px 6px)}
 .folder-foot b{font-size:.77rem}
 .barcode{width:57px;height:24px;flex-shrink:0;background:repeating-linear-gradient(90deg,var(--blue) 0 2px,transparent 2px 4px,var(--blue) 4px 5px,transparent 5px 8px)}
-.notice{background:var(--red);color:var(--white)}
+.notice{background:var(--red);color:var(--ink)}
 .notice .wrap{display:flex;align-items:center;gap:16px;padding-block:9px}
 .notice strong{font:800 .77rem var(--mono);white-space:nowrap}
 .notice span{font-size:.92rem}
