@@ -52,16 +52,6 @@
       </div>
     </section>
     <div class="notice"><div class="wrap"><strong>AVIS AUX USAGERS</strong><span>Tout appel de décision sera traité par l’IA qui vous a remplacé.</span></div></div>
-    <section id="bilan" class="section wrap">
-      <p class="eyebrow section-label">Bilan de compétences présumées</p>
-      <h2>Trouvez votre plan B</h2>
-      <div class="quiz" id="quiz" aria-label="Questionnaire d’orientation">
-        <div class="quiz-meta"><span id="step-label">Question 1 sur 8</span><span>FR–404 / B</span></div>
-        <progress id="progress" max="8" value="1" aria-label="Progression du questionnaire"></progress>
-        <div id="quiz-content"></div>
-        <noscript>Activez JavaScript pour ouvrir le questionnaire.</noscript>
-      </div>
-    </section>
     <section id="exemples" class="examples">
       <div class="wrap section">
         <p class="eyebrow section-label">Exemples de reconversion</p>
@@ -145,6 +135,20 @@
           <button type="button" class="story-rotation" data-story-rotation aria-label="Pause du défilement"></button>
         </div>
         <p class="screen-reader-only" role="status" data-story-status></p>
+      </div>
+    </section>
+    <section id="bilan" class="quiz-section" aria-labelledby="quiz-title">
+      <div class="wrap section">
+        <p class="eyebrow">Bilan de compétences présumées</p>
+        <h2 id="quiz-title">Trouvez votre <span>plan B</span></h2>
+        <div class="quiz" id="quiz" role="group" aria-label="Questionnaire d’orientation">
+          <div class="quiz-meta">
+            <span id="step-label">Question 1 sur 8</span>
+            <progress id="progress" max="8" value="1" aria-label="Progression du questionnaire"></progress>
+          </div>
+          <div id="quiz-content"></div>
+          <noscript>Activez JavaScript pour ouvrir le questionnaire.</noscript>
+        </div>
       </div>
     </section>
     <section class="postscript" aria-labelledby="postscript-title">

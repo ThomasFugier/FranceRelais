@@ -107,26 +107,37 @@ function render(focusHeading = false) {
   if (finished) {
     const career = getVerdict(answers);
     content.innerHTML = `
-      <p class="result-label">Votre nouveau métier</p>
-      <h3 class="verdict" tabindex="-1">${career.name}</h3>
-      <p class="verdict-copy">${career.transfer}</p>
-      <p class="result-note">${career.note}</p>
-      <div class="controls">
-        <button class="button button-red" type="button" data-action="share">Partager mon verdict</button>
-        <button class="text-button" type="button" data-action="restart">Refaire le test</button>
-      </div>
-      <p id="share-status" class="share-status" role="status"></p>`;
+      <div class="quiz-result">
+        <p class="result-label">Votre nouveau métier</p>
+        <h3 class="verdict" tabindex="-1">${career.name}</h3>
+        <p class="verdict-copy">${career.transfer}</p>
+        <p class="result-note">${career.note}</p>
+        <div class="controls">
+          <button class="button button-red" type="button" data-action="share">Partager mon verdict</button>
+          <button class="text-button" type="button" data-action="restart">Refaire le test</button>
+        </div>
+        <p id="share-status" class="share-status" role="status"></p>
+      </div>`;
   } else {
     const question = getQuestion(step, answers);
+    const lastKey = String.fromCharCode(64 + question.options.length);
     content.innerHTML = `
-      <h3 tabindex="-1">${question.title}</h3>
-      <div class="options">
-        ${question.options.map(([answer, label], index) => `
-          <button class="option" type="button" data-answer="${answer}" data-chosen="${answers[step] === answer}">
-            <span aria-hidden="true">${String.fromCharCode(65 + index)}</span>${label}
-          </button>`).join("")}
-      </div>
-      ${step > 0 ? '<div class="controls"><button class="text-button" type="button" data-action="back">Question précédente</button></div>' : ""}`;
+      <div class="quiz-question">
+        <h3 tabindex="-1">${question.title}</h3>
+        <div class="options">
+          ${question.options.map(([answer, label], index) => {
+            const key = String.fromCharCode(65 + index);
+            return `
+              <button class="option" type="button" data-answer="${answer}" data-chosen="${answers[step] === answer}" aria-keyshortcuts="${key}">
+                <span aria-hidden="true">${key}</span>${label}
+              </button>`;
+          }).join("")}
+        </div>
+        <div class="quiz-tools">
+          ${step > 0 ? '<button class="text-button" type="button" data-action="back">Question précédente</button>' : ""}
+          <p class="keyboard-hint">Touches A à ${lastKey}</p>
+        </div>
+      </div>`;
   }
   if (focusHeading) content.querySelector("h3").focus();
 }
@@ -167,6 +178,15 @@ content.addEventListener("click", event => {
     return;
   }
   render(true);
+});
+
+content.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || !/^[a-f]$/i.test(event.key)) return;
+  const index = event.key.toUpperCase().charCodeAt(0) - 65;
+  const option = content.querySelectorAll(".option")[index];
+  if (!option) return;
+  event.preventDefault();
+  option.click();
 });
 
 render();
