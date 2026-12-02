@@ -112,7 +112,7 @@ function render(focusHeading = false) {
       <p class="verdict-copy">${career.transfer}</p>
       <p class="result-note">${career.note}</p>
       <div class="controls">
-        <button class="button button-orange" type="button" data-action="share">Partager mon verdict</button>
+        <button class="button button-red" type="button" data-action="share">Partager mon verdict</button>
         <button class="text-button" type="button" data-action="restart">Refaire le bilan</button>
       </div>
       <p id="share-status" class="share-status" role="status"></p>`;
