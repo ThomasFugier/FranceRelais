@@ -1,36 +1,3 @@
-const careers = {
-  tax: {
-    name: "Contrôleur fiscal",
-    transfer: "Vous obteniez déjà trois pièces justificatives pour valider un titre en gras. L’administration appelle ça un contrôle sur pièces.",
-    note: "L’IA peut produire cent propositions en une minute. Quelqu’un doit encore répondre de celle qui a été retenue."
-  },
-  pipes: {
-    name: "Plombier",
-    transfer: "Vous savez remonter jusqu’à la source d’une fuite et annoncer une intervention sans garantie de délai. Il ne reste que le diamètre des tuyaux à apprendre.",
-    note: "Vous étiez « support ». Une fois la fuite visible sur le plafond, votre travail devient soudain stratégique."
-  },
-  bread: {
-    name: "Boulanger",
-    transfer: "Vous teniez à vérifier de vos mains que le produit était prêt. La pâte vous offre enfin un retour utilisateur sans réunion.",
-    note: "Une pâte qui lève a besoin de temps. Dans un tableau de productivité, on appellerait ça de l’inactivité."
-  },
-  plants: {
-    name: "Pépiniériste",
-    transfer: "Vous savez repérer ce qui dépérit, déplacer ce qui manque de lumière et laisser tranquille ce qui pousse déjà. On vous confie enfin des ficus.",
-    note: "Les plantes poussent à leur rythme. Même un très bon prompt ne transformera pas mars en juillet."
-  },
-  rail: {
-    name: "Agent d’aiguillage ferroviaire",
-    transfer: "Vous saviez déjà faire passer le projet urgent avant le projet très urgent. Désormais, votre planning a des rails.",
-    note: "Quand la cadence augmente, savoir dire « attendez » devient une compétence. On l’avait retirée de votre fiche de poste."
-  },
-  books: {
-    name: "Bibliothécaire",
-    transfer: "Vous êtes la personne qui retrouve la bonne version du bon fichier. On vous donne un bâtiment entier pour exercer ce talent.",
-    note: "Produire des réponses coûte de moins en moins cher. Trouver une réponse à laquelle on peut se fier reste du travail."
-  }
-};
-
 const questions = [
   {
     title: "Au bureau, on vous payait surtout pour…",
@@ -95,24 +62,50 @@ const questions = [
 const content = document.querySelector("#quiz-content");
 const stepLabel = document.querySelector("#step-label");
 const progress = document.querySelector("#progress");
+const questionCount = questions.length + 2;
 const answers = [];
 let step = 0;
+progress.max = questionCount;
 
-function getVerdict(selected) {
+function getRoute(selected) {
+  const profileAnswers = selected.slice(0, questions.length);
   const scores = new Map();
-  for (const [index, career] of selected.entries()) {
-    scores.set(career, (scores.get(career) ?? 0) + (index === 0 || index === questions.length - 1 ? 2 : 1));
+  for (const [index, profile] of profileAnswers.entries()) {
+    scores.set(profile, (scores.get(profile) ?? 0) + (index === 0 || index === questions.length - 1 ? 2 : 1));
   }
   const highest = Math.max(...scores.values());
-  return selected.findLast(career => scores.get(career) === highest);
+  return careerRoutes[profileAnswers.findLast(profile => scores.get(profile) === highest)];
+}
+
+function getQuestion(index, selected) {
+  if (index < questions.length) return questions[index];
+  const route = getRoute(selected);
+  if (index === questions.length) {
+    return {
+      title: "Où voulez-vous passer vos journées ?",
+      options: route.settings.map(({ label }, setting) => [String(setting), label])
+    };
+  }
+  const setting = route.settings[selected[questions.length]];
+  return {
+    title: "Qu’est-ce que vous aimeriez y faire ?",
+    options: setting.jobs.map(([label], job) => [String(job), label])
+  };
+}
+
+function getVerdict(selected) {
+  const route = getRoute(selected);
+  const setting = route.settings[selected[questions.length]];
+  const [, name, transfer] = setting.jobs[selected[questions.length + 1]];
+  return { name, transfer, note: route.note };
 }
 
 function render(focusHeading = false) {
-  const finished = step === questions.length;
-  stepLabel.textContent = finished ? "Dossier traité" : `Question ${step + 1} sur ${questions.length}`;
-  progress.value = finished ? questions.length : step + 1;
+  const finished = step === questionCount;
+  stepLabel.textContent = finished ? "Dossier traité" : `Question ${step + 1} sur ${questionCount}`;
+  progress.value = finished ? questionCount : step + 1;
   if (finished) {
-    const career = careers[getVerdict(answers)];
+    const career = getVerdict(answers);
     content.innerHTML = `
       <p class="result-label">Affectation provisoire</p>
       <h3 class="verdict" tabindex="-1">${career.name}</h3>
@@ -124,12 +117,12 @@ function render(focusHeading = false) {
       </div>
       <p id="share-status" class="share-status" role="status"></p>`;
   } else {
-    const question = questions[step];
+    const question = getQuestion(step, answers);
     content.innerHTML = `
       <h3 tabindex="-1">${question.title}</h3>
       <div class="options">
-        ${question.options.map(([career, label], index) => `
-          <button class="option" type="button" data-career="${career}" data-chosen="${answers[step] === career}">
+        ${question.options.map(([answer, label], index) => `
+          <button class="option" type="button" data-answer="${answer}" data-chosen="${answers[step] === answer}">
             <span aria-hidden="true">${String.fromCharCode(65 + index)}</span>${label}
           </button>`).join("")}
       </div>
@@ -140,7 +133,7 @@ function render(focusHeading = false) {
 
 async function shareVerdict() {
   const status = document.querySelector("#share-status");
-  const career = careers[getVerdict(answers)];
+  const career = getVerdict(answers);
   const url = location.protocol === "file:" ? undefined : new URL(location.pathname, location.origin).href;
   const text = `France Relais m’a trouvé une vocation : ${career.name}. ${career.transfer}`;
   const message = url ? `${text}\n${url}` : text;
@@ -160,8 +153,9 @@ async function shareVerdict() {
 content.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
-  if (button.dataset.career) {
-    answers[step] = button.dataset.career;
+  if (button.dataset.answer !== undefined) {
+    if (answers[step] !== button.dataset.answer) answers.length = step;
+    answers[step] = button.dataset.answer;
     step += 1;
   } else if (button.dataset.action === "back") {
     step -= 1;
